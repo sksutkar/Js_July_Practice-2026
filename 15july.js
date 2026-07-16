@@ -58,23 +58,22 @@
 
 
 
-// let NumA = 151;
-// let SumA = 0
-// let ANum = NumA;
+// let num = 153;
+// let temp = num;
+// let sum = 0;
 
-
-// while (NumA > 0) {
-//     let Res = NumA % 10;
-//     SumA = SumA * 10 + Res;
-//     NumA = Math.floor(NumA / 10);
+// while (temp > 0) {
+//     let digit = temp % 10;
+//     sum = sum + (digit * digit * digit);
+//     temp = Math.floor(temp / 10);
 // }
 
-
-// if (SumA == ANum) {
-//     console.log("The ArmStrong Number", ANum);
+// if (sum === num) {
+//     console.log("Armstrong Number");
 // } else {
-//     console.log("The ArmStrong Not A Number", ANum);
+//     console.log("Not an Armstrong Number");
 // }
+
 
 
 // let NewArr = [1, 5, 6, 8, 9, 10, 7, 2, 3, 4];
