@@ -15,3 +15,8 @@
 // console.log(ResStr("Swapnil"));
 
 
+let num=7128;
+let sum=0;
+
+
+
