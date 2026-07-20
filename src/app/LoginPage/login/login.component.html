@@ -1,0 +1,11 @@
+<form [formGroup]="LoginForms" (ngSubmit)="login()">
+    <h3> Login Form</h3>
+    <input type="email" placeholder="Email" formControlName="User_Emails"><br><br>
+
+    <input type="password" placeholder="Password" formControlName="Passwords"><br><br>
+
+    <button type="submit">Login</button>
+
+    <button type="button" routerLink="/sign-up">Sign Up</button>
+
+</form>
