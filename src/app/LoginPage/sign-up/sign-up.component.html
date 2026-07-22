@@ -1,17 +1,71 @@
-<form [formGroup]="SignUpFrom" (click)="SignUp()">
+<form [formGroup]="SignUpFrom" (ngSubmit)="SignUp()">
 
-    <h3>SignUp Form</h3>
+    <h3>Sign Up Form</h3>
 
-    <input type="text" placeholder="User Name" formControlName="user"><br><br>
+    <input
+        type="text"
+        placeholder="User Name"
+        formControlName="user">
 
-    <input type="email" placeholder="Email" formControlName="user_email"><br><br>
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('user')?.touched && SignUpFrom.get('user')?.invalid">
+        User Name is required
+    </div>
 
-    <input type="text" placeholder="Mobile" formControlName="mobile"><br><br>
+    <br>
 
-    <input type="password" placeholder="Password" formControlName="password"><br><br>
+    <input
+        type="email"
+        placeholder="Email"
+        formControlName="User_Emails">
 
-    <button type="submit">Sign Up</button>
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('User_Emails')?.touched && SignUpFrom.get('User_Emails')?.hasError('required')">
+        Email is required
+    </div>
 
-    <button type="button" routerLink="/login">Login</button>
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('User_Emails')?.touched && SignUpFrom.get('User_Emails')?.hasError('email')">
+        Enter valid email
+    </div>
+
+    <br>
+
+    <input
+        type="text"
+        placeholder="Mobile"
+        formControlName="mobile">
+
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('mobile')?.touched && SignUpFrom.get('mobile')?.invalid">
+        Enter valid 10 digit mobile number
+    </div>
+
+    <br>
+
+    <input
+        type="password"
+        placeholder="Password"
+        formControlName="Passwords">
+
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('Passwords')?.touched && SignUpFrom.get('Passwords')?.hasError('required')">
+        Password is required
+    </div>
+
+    <div style="color:red"
+         *ngIf="SignUpFrom.get('Passwords')?.touched && SignUpFrom.get('Passwords')?.hasError('minlength')">
+        Password must be at least 6 characters
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Sign Up
+    </button>
+
+    <button type="button" routerLink="/login">
+        Login
+    </button>
 
 </form>

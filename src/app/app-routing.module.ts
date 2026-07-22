@@ -4,6 +4,7 @@ import { LoginComponent } from './LoginPage/login/login.component';
 import { SignUpComponent } from './LoginPage/sign-up/sign-up.component';
 import { DashboradComponent } from './Home/dashborad/dashborad.component';
 import { CrudComponent } from './Home/crud/crud.component';
+import { AuthGuard } from './auth/auth.guard';
 
 const routes: Routes = [
   {
@@ -19,12 +20,14 @@ const routes: Routes = [
     component: SignUpComponent
   },
   {
-    path: "dashborad",
-    component: DashboradComponent
+    path: 'dashborad',
+    component: DashboradComponent,
+    canActivate: [AuthGuard]
   },
   {
-    path: "crud",
-    component: CrudComponent
+    path: 'crud',
+    component: CrudComponent,
+    canActivate: [AuthGuard]
   },
   { path: '**', redirectTo: 'login' }
 ];

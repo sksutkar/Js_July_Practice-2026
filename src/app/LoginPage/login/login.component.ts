@@ -23,25 +23,37 @@ export class LoginComponent implements OnInit {
   }
 
   login() {
+
     if (this.LoginForms.invalid) {
+
+      this.LoginForms.markAllAsTouched();
+      alert('Please enter Email and Password');
       return;
+
     }
 
-    const email = this.LoginForms.value.User;
-    const password = this.LoginForms.value.password;
+    const email = this.LoginForms.value.User_Emails;
+    const password = this.LoginForms.value.Passwords;
 
-
-    this.LoginHttps.getdata(`login?User_Emails=${email}&Passwords=${password}`
+    this.LoginHttps.getdata(
+      `login?User_Emails=${email}&Passwords=${password}`
     ).subscribe((res: any) => {
-      if (res.length > 0) {
-        localStorage.setItem("login", JSON.stringify(res[0]));
-        alert('Login Successful');
-        this.Rotue.navigate(['/dashborad']);
-      } else {
-        alert('Invalid Email or Password');
-      }
-    });
 
+      if (res.length > 0) {
+
+        localStorage.setItem('loginUser', 'true');
+        localStorage.setItem('login', JSON.stringify(res[0]));
+
+        alert('Login Successful');
+        this.Rotue.navigate(['/crud']);
+
+      } else {
+
+        alert('Invalid Email or Password');
+
+      }
+
+    });
 
   }
 

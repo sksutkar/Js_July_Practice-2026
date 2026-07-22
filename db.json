@@ -8,5 +8,14 @@
       "id": 1
     }
   ],
-  "Sus": []
+  "Sus": [
+    {
+      "userId": "1",
+      "userName": "swapnil sutkar",
+      "gender": "male",
+      "phoneNo": "7894561230",
+      "email": "swapnilsutkar7123@gmail.com",
+      "id": 2
+    }
+  ]
 }
