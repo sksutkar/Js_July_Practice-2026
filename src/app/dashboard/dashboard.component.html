@@ -1,0 +1,297 @@
+<nav class="navbar navbar-dark bg-primary shadow-sm">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand fw-bold"
+      routerLink="/dashboard"
+    >
+      Hotel Management
+    </a>
+
+    <button
+      type="button"
+      class="btn btn-light"
+      (click)="logout()"
+    >
+      Logout
+    </button>
+
+  </div>
+
+</nav>
+
+
+<!-- Dashboard Content -->
+
+<div class="container py-4">
+
+  <!-- Welcome Section -->
+
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+      <h2 class="fw-bold text-primary">
+
+        Hotel Management Dashboard
+
+      </h2>
+
+      <p class="text-muted mb-0">
+
+        Complete the hotel booking process step by step.
+        First, add the room details. After adding the room,
+        enter the customer information. Finally, complete
+        the room booking.
+
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- Dashboard Cards -->
+
+  <div class="row g-4">
+
+
+    <!-- Step 1: Rooms -->
+
+    <div class="col-12 col-md-6 col-lg-4">
+
+      <div class="card border-0 shadow h-100">
+
+        <div class="card-body text-center p-4">
+
+          <!-- Step Number -->
+
+          <span
+            class="
+              badge
+              bg-primary
+              rounded-pill
+              px-3
+              py-2
+              mb-3
+            "
+          >
+
+            Step 1
+
+          </span>
+
+
+          <!-- Room Icon -->
+
+          <div class="display-4 mb-3">
+
+            🛏️
+
+          </div>
+
+
+          <!-- Room Heading -->
+
+          <h4 class="fw-bold">
+
+            Rooms
+
+          </h4>
+
+
+          <!-- Room Information -->
+
+          <p class="text-muted">
+
+            First, add the hotel room details.
+            After adding a new room, the Customer
+            page will open automatically.
+
+          </p>
+
+
+          <!-- Open Rooms Page -->
+
+          <a
+            routerLink="/rooms"
+            class="
+              btn
+              btn-primary
+              w-100
+            "
+          >
+
+            Manage Rooms
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Step 2: Customers -->
+
+    <div class="col-12 col-md-6 col-lg-4">
+
+      <div class="card border-0 shadow h-100">
+
+        <div class="card-body text-center p-4">
+
+          <!-- Step Number -->
+
+          <span
+            class="
+              badge
+              bg-success
+              rounded-pill
+              px-3
+              py-2
+              mb-3
+            "
+          >
+
+            Step 2
+
+          </span>
+
+
+          <!-- Customer Icon -->
+
+          <div class="display-4 mb-3">
+
+            👥
+
+          </div>
+
+
+          <!-- Customer Heading -->
+
+          <h4 class="fw-bold">
+
+            Customers
+
+          </h4>
+
+
+          <!-- Customer Information -->
+
+          <p class="text-muted">
+
+            Enter the customer details.
+            After adding a new customer,
+            the Booking page will open
+            automatically.
+
+          </p>
+
+
+          <!-- Open Customers Page -->
+
+          <a
+            routerLink="/customers"
+            class="
+              btn
+              btn-success
+              w-100
+            "
+          >
+
+            Manage Customers
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Step 3: Bookings -->
+
+    <div class="col-12 col-md-6 col-lg-4">
+
+      <div class="card border-0 shadow h-100">
+
+        <div class="card-body text-center p-4">
+
+          <!-- Step Number -->
+
+          <span
+            class="
+              badge
+              bg-warning
+              text-dark
+              rounded-pill
+              px-3
+              py-2
+              mb-3
+            "
+          >
+
+            Step 3
+
+          </span>
+
+
+          <!-- Booking Icon -->
+
+          <div class="display-4 mb-3">
+
+            📅
+
+          </div>
+
+
+          <!-- Booking Heading -->
+
+          <h4 class="fw-bold">
+
+            Bookings
+
+          </h4>
+
+
+          <!-- Booking Information -->
+
+          <p class="text-muted">
+
+            Enter the room booking details
+            and complete the booking process.
+            A success message will appear
+            after the booking is completed.
+
+          </p>
+
+
+          <!-- Open Bookings Page -->
+
+          <a
+            routerLink="/bookings"
+            class="
+              btn
+              btn-warning
+              w-100
+            "
+          >
+
+            Manage Bookings
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+

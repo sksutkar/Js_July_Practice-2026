@@ -1,0 +1,106 @@
+{
+  "hotels": [
+    {
+      "id": 1,
+      "hotelName": "Grand Palace Hotel",
+      "location": "Pune",
+      "totalRooms": 50,
+      "availableRooms": 35
+    },
+    {
+      "id": 2,
+      "hotelName": "Royal Stay Hotel",
+      "location": "Mumbai",
+      "totalRooms": 40,
+      "availableRooms": 20
+    }
+  ],
+  "rooms": [
+    {
+      "roomNumber": "101",
+      "roomType": "Single",
+      "price": 1500,
+      "status": "Booked",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "roomNumber": "102",
+      "roomType": "Double",
+      "price": 2500,
+      "status": "Booked"
+    },
+    {
+      "roomNumber": "103",
+      "roomType": "Deluxe",
+      "price": 3500,
+      "status": "Booked",
+      "id": 3
+    },
+    {
+      "roomNumber": "104",
+      "roomType": "Single",
+      "price": 1500,
+      "status": "Booked",
+      "id": 4
+    },
+    {
+      "roomNumber": "105",
+      "roomType": "Single",
+      "price": 1500,
+      "status": "Booked",
+      "id": 5
+    }
+  ],
+  "customers": [
+    {
+      "customerName": "Rahul Patil",
+      "email": "rahul@123gmail.com",
+      "phone": "9876543210",
+      "address": "Pune, Maharashtra",
+      "idProof": "Aadhaar Card",
+      "id": 1
+    },
+    {
+      "customerName": "SUTKAR SWAPNIL KUBER",
+      "email": "swapnilsutkar7123@gmail.com",
+      "phone": "9359071566",
+      "address": "At Soundane",
+      "idProof": "PAN Card",
+      "id": 2
+    }
+  ],
+  "bookings": [
+    {
+      "customerName": "Rahul Patil",
+      "roomNumber": "101",
+      "checkInDate": "2026-07-20",
+      "checkOutDate": "2026-07-22",
+      "numberOfGuests": 2,
+      "totalAmount": 3000,
+      "bookingStatus": "Confirmed",
+      "id": 1
+    },
+    {
+      "customerName": "SUTKAR SWAPNIL KUBER",
+      "roomNumber": "102",
+      "checkInDate": "2026-07-14",
+      "checkOutDate": "2026-07-18",
+      "numberOfGuests": 1,
+      "totalAmount": 1500,
+      "bookingStatus": "Confirmed",
+      "id": 2
+    },
+    {
+      "customerName": "SUTKAR SWAPNIL KUBER",
+      "roomNumber": "105",
+      "checkInDate": "2026-07-15",
+      "checkOutDate": "2026-07-16",
+      "numberOfGuests": 1,
+      "totalAmount": 1500,
+      "bookingStatus": "Confirmed",
+      "id": 3
+    }
+  ],
+  "users": []
+}

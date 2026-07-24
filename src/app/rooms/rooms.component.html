@@ -1,0 +1,916 @@
+<!-- Navbar -->
+
+<nav
+  class="
+    navbar
+    navbar-dark
+    bg-primary
+  "
+>
+
+  <div class="container">
+
+    <a
+
+      class="
+
+        navbar-brand
+
+        fw-bold
+
+      "
+
+      routerLink="/dashboard"
+
+    >
+
+      Hotel Management
+
+    </a>
+
+
+    <a
+
+      routerLink="/dashboard"
+
+      class="
+
+        btn
+
+        btn-light
+
+      "
+
+    >
+
+      Dashboard
+
+    </a>
+
+  </div>
+
+</nav>
+
+
+<div class="container py-5">
+
+
+  <!-- Form Card -->
+
+
+  <div
+
+    class="
+
+      card
+
+      border-0
+
+      shadow
+
+      mb-5
+
+    "
+
+  >
+
+
+    <div
+
+      class="
+
+        card-header
+
+        bg-primary
+
+        text-white
+
+        p-3
+
+      "
+
+    >
+
+
+      <h4 class="mb-0">
+
+
+        {{
+
+
+          isEditMode
+
+
+          ?
+
+
+          'Update Room'
+
+
+          :
+
+
+          'Add New Room'
+
+
+        }}
+
+
+      </h4>
+
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+
+      <form
+
+        [formGroup]="roomForm"
+
+        (ngSubmit)="saveRoom()"
+
+      >
+
+
+        <div class="row">
+
+
+          <!-- Room Number -->
+
+
+          <div
+
+            class="
+
+              col-12
+
+              col-md-6
+
+              mb-3
+
+            "
+
+          >
+
+
+            <label
+
+              class="
+
+                form-label
+
+                fw-semibold
+
+              "
+
+            >
+
+
+              Room Number
+
+
+            </label>
+
+
+            <input
+
+              type="text"
+
+              class="form-control"
+
+              formControlName="roomNumber"
+
+              placeholder="Enter room number"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'roomNumber'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Room number is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Room Type -->
+
+
+          <div
+
+            class="
+
+              col-12
+
+              col-md-6
+
+              mb-3
+
+            "
+
+          >
+
+
+            <label
+
+              class="
+
+                form-label
+
+                fw-semibold
+
+              "
+
+            >
+
+
+              Room Type
+
+
+            </label>
+
+
+            <select
+
+              class="form-select"
+
+              formControlName="roomType"
+
+            >
+
+
+              <option value="">
+
+
+                Select Room Type
+
+
+              </option>
+
+
+              <option value="Single">
+
+
+                Single
+
+
+              </option>
+
+
+              <option value="Double">
+
+
+                Double
+
+
+              </option>
+
+
+              <option value="Deluxe">
+
+
+                Deluxe
+
+
+              </option>
+
+
+            </select>
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'roomType'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Room type is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Price -->
+
+
+          <div
+
+            class="
+
+              col-12
+
+              col-md-6
+
+              mb-3
+
+            "
+
+          >
+
+
+            <label
+
+              class="
+
+                form-label
+
+                fw-semibold
+
+              "
+
+            >
+
+
+              Room Price
+
+
+            </label>
+
+
+            <input
+
+              type="number"
+
+              class="form-control"
+
+              formControlName="price"
+
+              placeholder="Enter room price"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'price'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Enter valid room price.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Status -->
+
+
+          <div
+
+            class="
+
+              col-12
+
+              col-md-6
+
+              mb-3
+
+            "
+
+          >
+
+
+            <label
+
+              class="
+
+                form-label
+
+                fw-semibold
+
+              "
+
+            >
+
+
+              Room Status
+
+
+            </label>
+
+
+            <select
+
+              class="form-select"
+
+              formControlName="status"
+
+            >
+
+
+              <option
+
+                value="Available"
+
+              >
+
+
+                Available
+
+
+              </option>
+
+
+              <option
+
+                value="Booked"
+
+              >
+
+
+                Booked
+
+
+              </option>
+
+
+            </select>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- Save -->
+
+
+        <button
+
+          type="submit"
+
+          class="
+
+            btn
+
+            btn-success
+
+            me-2
+
+          "
+
+        >
+
+
+          {{
+
+
+            isEditMode
+
+
+            ?
+
+
+            'Update Room'
+
+
+            :
+
+
+            'Add Room'
+
+
+          }}
+
+
+        </button>
+
+
+        <!-- Clear -->
+
+
+        <button
+
+          type="button"
+
+          class="
+
+            btn
+
+            btn-secondary
+
+          "
+
+          (click)="resetForm()"
+
+        >
+
+
+          Clear
+
+
+        </button>
+
+
+      </form>
+
+
+    </div>
+
+
+  </div>
+
+
+  <!-- Room Table -->
+
+
+  <div
+
+    class="
+
+      card
+
+      border-0
+
+      shadow
+
+    "
+
+  >
+
+
+    <div
+
+      class="
+
+        card-header
+
+        bg-dark
+
+        text-white
+
+        p-3
+
+      "
+
+    >
+
+
+      <h4 class="mb-0">
+
+
+        Room List
+
+
+      </h4>
+
+
+    </div>
+
+
+    <div class="card-body">
+
+
+      <div class="table-responsive">
+
+
+        <table
+
+          class="
+
+            table
+
+            table-hover
+
+            align-middle
+
+          "
+
+        >
+
+
+          <thead>
+
+
+            <tr>
+
+
+              <th>ID</th>
+
+
+              <th>
+
+                Room Number
+
+              </th>
+
+
+              <th>
+
+                Room Type
+
+              </th>
+
+
+              <th>
+
+                Price
+
+              </th>
+
+
+              <th>
+
+                Status
+
+              </th>
+
+
+              <th>
+
+                Actions
+
+              </th>
+
+
+            </tr>
+
+
+          </thead>
+
+
+          <tbody>
+
+
+            <tr
+
+              *ngFor="
+
+                let room
+
+                of rooms
+
+              "
+
+            >
+
+
+              <td>
+
+
+                {{ room.id }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ room.roomNumber }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ room.roomType }}
+
+
+              </td>
+
+
+              <td>
+
+
+                ₹{{ room.price }}
+
+
+              </td>
+
+
+              <td>
+
+
+                <span
+
+                  class="badge"
+
+                  [ngClass]="{
+
+
+                    'bg-success':
+
+
+                      room.status
+
+
+                      ===
+
+
+                      'Available',
+
+
+                    'bg-danger':
+
+
+                      room.status
+
+
+                      ===
+
+
+                      'Booked'
+
+
+                  }"
+
+                >
+
+
+                  {{ room.status }}
+
+
+                </span>
+
+
+              </td>
+
+
+              <td>
+
+
+                <button
+
+                  type="button"
+
+                  class="
+
+                    btn
+
+                    btn-warning
+
+                    btn-sm
+
+                    me-2
+
+                  "
+
+                  (click)="
+
+                    editRoom(room)
+
+                  "
+
+                >
+
+
+                  Edit
+
+
+                </button>
+
+
+                <button
+
+                  type="button"
+
+                  class="
+
+                    btn
+
+                    btn-danger
+
+                    btn-sm
+
+                  "
+
+                  (click)="
+
+                    deleteRoom(
+
+                      room.id
+
+                    )
+
+                  "
+
+                >
+
+
+                  Delete
+
+
+                </button>
+
+
+              </td>
+
+
+            </tr>
+
+
+            <tr
+
+              *ngIf="
+
+                rooms.length
+
+                ===
+
+                0
+
+              "
+
+            >
+
+
+              <td
+
+                colspan="6"
+
+                class="
+
+                  text-center
+
+                  text-muted
+
+                  py-4
+
+                "
+
+              >
+
+
+                No rooms found.
+
+
+              </td>
+
+
+            </tr>
+
+
+          </tbody>
+
+
+        </table>
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

@@ -1,0 +1,837 @@
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark bg-warning">
+
+  <div class="container">
+
+    <a
+      class="
+        navbar-brand
+        text-dark
+        fw-bold
+      "
+      routerLink="/dashboard"
+    >
+
+      Hotel Management
+
+    </a>
+
+
+    <a
+      routerLink="/dashboard"
+      class="btn btn-dark"
+    >
+
+      Dashboard
+
+    </a>
+
+  </div>
+
+</nav>
+
+
+<div class="container py-5">
+
+
+  <!-- Booking Form -->
+
+  <div class="card border-0 shadow mb-5">
+
+
+    <div
+      class="
+        card-header
+        bg-warning
+        p-3
+      "
+    >
+
+
+      <h4 class="mb-0">
+
+
+        {{
+
+          isEditMode
+
+          ? 'Update Booking'
+
+          : 'Add New Booking'
+
+        }}
+
+
+      </h4>
+
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+
+      <form
+
+        [formGroup]="bookingForm"
+
+        (ngSubmit)="saveBooking()"
+
+      >
+
+
+        <div class="row">
+
+
+          <!-- Customer Name -->
+
+
+          <div class="col-12 col-md-6 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Customer Name
+
+
+            </label>
+
+
+            <input
+
+              type="text"
+
+              class="form-control"
+
+              formControlName="customerName"
+
+              placeholder="Enter customer name"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'customerName'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Customer name is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Room Number -->
+
+
+          <div class="col-12 col-md-6 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Room Number
+
+
+            </label>
+
+
+            <input
+
+              type="text"
+
+              class="form-control"
+
+              formControlName="roomNumber"
+
+              placeholder="Enter room number"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'roomNumber'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Room number is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Check-In -->
+
+
+          <div class="col-12 col-md-6 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Check-In Date
+
+
+            </label>
+
+
+            <input
+
+              type="date"
+
+              class="form-control"
+
+              formControlName="checkInDate"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'checkInDate'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Check-in date is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Check-Out -->
+
+
+          <div class="col-12 col-md-6 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Check-Out Date
+
+
+            </label>
+
+
+            <input
+
+              type="date"
+
+              class="form-control"
+
+              formControlName="checkOutDate"
+
+            />
+
+
+            <small
+
+              class="text-danger"
+
+              *ngIf="
+
+                submitted &&
+
+                formControls[
+
+                  'checkOutDate'
+
+                ].invalid
+
+              "
+
+            >
+
+
+              Check-out date is required.
+
+
+            </small>
+
+
+          </div>
+
+
+          <!-- Guests -->
+
+
+          <div class="col-12 col-md-4 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Number of Guests
+
+
+            </label>
+
+
+            <input
+
+              type="number"
+
+              class="form-control"
+
+              formControlName="numberOfGuests"
+
+              min="1"
+
+            />
+
+
+          </div>
+
+
+          <!-- Total Amount -->
+
+
+          <div class="col-12 col-md-4 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Total Amount
+
+
+            </label>
+
+
+            <input
+
+              type="number"
+
+              class="form-control"
+
+              formControlName="totalAmount"
+
+              placeholder="Enter amount"
+
+            />
+
+
+          </div>
+
+
+          <!-- Booking Status -->
+
+
+          <div class="col-12 col-md-4 mb-3">
+
+
+            <label class="form-label fw-semibold">
+
+
+              Booking Status
+
+
+            </label>
+
+
+            <select
+
+              class="form-select"
+
+              formControlName="bookingStatus"
+
+            >
+
+
+              <option value="Confirmed">
+
+
+                Confirmed
+
+
+              </option>
+
+
+              <option value="Pending">
+
+
+                Pending
+
+
+              </option>
+
+
+              <option value="Cancelled">
+
+
+                Cancelled
+
+
+              </option>
+
+
+            </select>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- Save -->
+
+
+        <button
+
+          type="submit"
+
+          class="btn btn-warning me-2"
+
+        >
+
+
+          {{
+
+            isEditMode
+
+            ? 'Update Booking'
+
+            : 'Add Booking'
+
+          }}
+
+
+        </button>
+
+
+        <!-- Clear -->
+
+
+        <button
+
+          type="button"
+
+          class="btn btn-secondary"
+
+          (click)="resetForm()"
+
+        >
+
+
+          Clear
+
+
+        </button>
+
+
+      </form>
+
+
+    </div>
+
+
+  </div>
+
+
+  <!-- Booking List -->
+
+
+  <div class="card border-0 shadow">
+
+
+    <div
+
+      class="
+
+        card-header
+
+        bg-dark
+
+        text-white
+
+        p-3
+
+      "
+
+    >
+
+
+      <h4 class="mb-0">
+
+
+        Booking List
+
+
+      </h4>
+
+
+    </div>
+
+
+    <div class="card-body">
+
+
+      <div class="table-responsive">
+
+
+        <table
+
+          class="
+
+            table
+
+            table-hover
+
+            align-middle
+
+          "
+
+        >
+
+
+          <thead>
+
+
+            <tr>
+
+
+              <th>ID</th>
+
+
+              <th>Customer</th>
+
+
+              <th>Room</th>
+
+
+              <th>Check-In</th>
+
+
+              <th>Check-Out</th>
+
+
+              <th>Guests</th>
+
+
+              <th>Amount</th>
+
+
+              <th>Status</th>
+
+
+              <th>Actions</th>
+
+
+            </tr>
+
+
+          </thead>
+
+
+          <tbody>
+
+
+            <tr
+
+              *ngFor="
+
+                let booking
+
+                of bookings
+
+              "
+
+            >
+
+
+              <td>
+
+
+                {{ booking.id }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ booking.customerName }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ booking.roomNumber }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ booking.checkInDate }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ booking.checkOutDate }}
+
+
+              </td>
+
+
+              <td>
+
+
+                {{ booking.numberOfGuests }}
+
+
+              </td>
+
+
+              <td>
+
+
+                ₹{{ booking.totalAmount }}
+
+
+              </td>
+
+
+              <td>
+
+
+                <span
+
+                  class="badge"
+
+                  [ngClass]="{
+
+
+                    'bg-success':
+
+                      booking.bookingStatus
+
+                      === 'Confirmed',
+
+
+                    'bg-warning text-dark':
+
+                      booking.bookingStatus
+
+                      === 'Pending',
+
+
+                    'bg-danger':
+
+                      booking.bookingStatus
+
+                      === 'Cancelled'
+
+
+                  }"
+
+                >
+
+
+                  {{ booking.bookingStatus }}
+
+
+                </span>
+
+
+              </td>
+
+
+              <td class="text-nowrap">
+
+
+                <button
+
+                  type="button"
+
+                  class="
+
+                    btn
+
+                    btn-warning
+
+                    btn-sm
+
+                    me-2
+
+                  "
+
+                  (click)="
+
+                    editBooking(
+
+                      booking
+
+                    )
+
+                  "
+
+                >
+
+
+                  Edit
+
+
+                </button>
+
+
+                <button
+
+                  type="button"
+
+                  class="
+
+                    btn
+
+                    btn-danger
+
+                    btn-sm
+
+                  "
+
+                  (click)="
+
+                    deleteBooking(
+
+                      booking.id
+
+                    )
+
+                  "
+
+                >
+
+
+                  Delete
+
+
+                </button>
+
+
+              </td>
+
+
+            </tr>
+
+
+            <!-- No bookings -->
+
+
+            <tr
+
+              *ngIf="
+
+                bookings.length
+
+                === 0
+
+              "
+
+            >
+
+
+              <td
+
+                colspan="9"
+
+                class="
+
+                  text-center
+
+                  text-muted
+
+                  py-4
+
+                "
+
+              >
+
+
+                No bookings found.
+
+
+              </td>
+
+
+            </tr>
+
+
+          </tbody>
+
+
+        </table>
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

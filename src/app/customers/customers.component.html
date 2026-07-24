@@ -1,0 +1,461 @@
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark bg-success">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand fw-bold"
+      routerLink="/dashboard"
+    >
+      Hotel Management
+    </a>
+
+    <a
+      routerLink="/dashboard"
+      class="btn btn-light"
+    >
+      Dashboard
+    </a>
+
+  </div>
+
+</nav>
+
+
+<div class="container py-5">
+
+
+  <!-- Customer Form -->
+
+  <div class="card border-0 shadow mb-5">
+
+    <div
+      class="
+        card-header
+        bg-success
+        text-white
+        p-3
+      "
+    >
+
+      <h4 class="mb-0">
+
+        {{
+          isEditMode
+          ? 'Update Customer'
+          : 'Add New Customer'
+        }}
+
+      </h4>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <form
+        [formGroup]="customerForm"
+        (ngSubmit)="saveCustomer()"
+      >
+
+        <div class="row">
+
+
+          <!-- Customer Name -->
+
+          <div class="col-12 col-md-6 mb-3">
+
+            <label
+              class="form-label fw-semibold"
+            >
+              Customer Name
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="customerName"
+              placeholder="Enter customer name"
+            />
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['customerName']
+                  .errors?.['required']
+              "
+            >
+              Customer name is required.
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['customerName']
+                  .errors?.['minlength']
+              "
+            >
+              Name must contain at least 3 characters.
+            </small>
+
+          </div>
+
+
+          <!-- Email -->
+
+          <div class="col-12 col-md-6 mb-3">
+
+            <label
+              class="form-label fw-semibold"
+            >
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              class="form-control"
+              formControlName="email"
+              placeholder="Enter email address"
+            />
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['email']
+                  .errors?.['required']
+              "
+            >
+              Email is required.
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['email']
+                  .errors?.['email']
+              "
+            >
+              Enter a valid email address.
+            </small>
+
+          </div>
+
+
+          <!-- Phone -->
+
+          <div class="col-12 col-md-6 mb-3">
+
+            <label
+              class="form-label fw-semibold"
+            >
+              Phone Number
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="phone"
+              placeholder="Enter 10-digit phone number"
+              maxlength="10"
+            />
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['phone'].invalid
+              "
+            >
+              Enter a valid 10-digit phone number.
+            </small>
+
+          </div>
+
+
+          <!-- ID Proof -->
+
+          <div class="col-12 col-md-6 mb-3">
+
+            <label
+              class="form-label fw-semibold"
+            >
+              ID Proof
+            </label>
+
+            <select
+              class="form-select"
+              formControlName="idProof"
+            >
+
+              <option value="">
+                Select ID proof
+              </option>
+
+              <option value="Aadhaar Card">
+                Aadhaar Card
+              </option>
+
+              <option value="PAN Card">
+                PAN Card
+              </option>
+
+              <option value="Driving Licence">
+                Driving Licence
+              </option>
+
+              <option value="Passport">
+                Passport
+              </option>
+
+            </select>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['idProof'].invalid
+              "
+            >
+              Select an ID proof.
+            </small>
+
+          </div>
+
+
+          <!-- Address -->
+
+          <div class="col-12 mb-3">
+
+            <label
+              class="form-label fw-semibold"
+            >
+              Address
+            </label>
+
+            <textarea
+              class="form-control"
+              formControlName="address"
+              placeholder="Enter customer address"
+              rows="3"
+            ></textarea>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                submitted &&
+                formControls['address'].invalid
+              "
+            >
+              Customer address is required.
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- Add/Update Button -->
+
+        <button
+          type="submit"
+          class="btn btn-success me-2"
+        >
+
+          {{
+            isEditMode
+            ? 'Update Customer'
+            : 'Add Customer'
+          }}
+
+        </button>
+
+
+        <!-- Clear Button -->
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()"
+        >
+          Clear
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- Customer List -->
+
+  <div class="card border-0 shadow">
+
+    <div
+      class="
+        card-header
+        bg-dark
+        text-white
+        p-3
+      "
+    >
+
+      <h4 class="mb-0">
+        Customer List
+      </h4>
+
+    </div>
+
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          class="
+            table
+            table-hover
+            align-middle
+          "
+        >
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+
+              <th>Name</th>
+
+              <th>Email</th>
+
+              <th>Phone</th>
+
+              <th>ID Proof</th>
+
+              <th>Address</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr
+              *ngFor="
+                let customer of customers
+              "
+            >
+
+              <td>
+                {{ customer.id }}
+              </td>
+
+              <td>
+                {{ customer.customerName }}
+              </td>
+
+              <td>
+                {{ customer.email }}
+              </td>
+
+              <td>
+                {{ customer.phone }}
+              </td>
+
+              <td>
+
+                <span
+                  class="
+                    badge
+                    bg-primary
+                  "
+                >
+                  {{ customer.idProof }}
+                </span>
+
+              </td>
+
+              <td>
+                {{ customer.address }}
+              </td>
+
+
+              <td class="text-nowrap">
+
+                <button
+                  type="button"
+                  class="
+                    btn
+                    btn-warning
+                    btn-sm
+                    me-2
+                  "
+                  (click)="
+                    editCustomer(customer)
+                  "
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="
+                    btn
+                    btn-danger
+                    btn-sm
+                  "
+                  (click)="
+                    deleteCustomer(
+                      customer.id
+                    )
+                  "
+                >
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+
+
+            <!-- Empty customer list -->
+
+            <tr
+              *ngIf="
+                customers.length === 0
+              "
+            >
+
+              <td
+                colspan="7"
+                class="
+                  text-center
+                  text-muted
+                  py-4
+                "
+              >
+                No customers found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
